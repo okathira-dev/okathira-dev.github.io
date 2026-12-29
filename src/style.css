@@ -1,0 +1,60 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fff, #182323);
+  --ink: light-dark(#152e2e, #f5faf7);
+  --sub: light-dark(#485f62, #bbcaca);
+  --accent: light-dark(#006958, #6ee0ba);
+  --line: light-dark(#dae5e1, #344646);
+  --tint: light-dark(#ecf7f2, #193b32);
+  font: 100%/1.75 system-ui, "Yu Gothic UI", sans-serif;
+  color: var(--ink);
+  background: light-dark(#f1f5f3, #0e1818);
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 6vh 1rem; min-height: 100svh; display: grid; place-items: center; }
+main {
+  width: min(100%, 38rem);
+  min-width: 0;
+  padding: clamp(1.3rem, 5vw, 3rem);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  box-shadow: 0 1rem 3rem #12372b0a;
+  overflow-wrap: anywhere;
+}
+header { display: flex; align-items: center; gap: .65rem; font: 600 .95rem monospace; color: var(--accent); }
+svg { width: 3.2rem; }
+h1 { margin: 1.6rem 0 .75rem; font-size: clamp(1.65rem, 5vw, 2.25rem); line-height: 1.25; letter-spacing: -.035em; text-wrap: balance; }
+h2 { margin: 1.5rem 0 .7rem; font-size: 1.1rem; }
+p { margin: .75rem 0; color: var(--sub); }
+#status, #warning { margin-top: 1.25rem; font-size: .92rem; }
+#warning { padding: .85rem 1rem; background: light-dark(#fff5df, #442d13); color: light-dark(#804705, #ffda99); border-radius: .6rem; }
+ul { padding: 0; list-style: none; margin: 0; }
+ol { padding-left: 1.5rem; }
+li + li, .row + .row { margin-top: .6rem; }
+summary, button { cursor: pointer; }
+summary, .row { font-weight: 600; color: var(--accent); }
+button, a {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  text-decoration: none;
+  background: var(--tint);
+  color: var(--accent);
+  padding: .75rem 1rem;
+  font: inherit;
+  text-align: start;
+  border: none;
+  border-radius: .625rem;
+}
+button span { font-size: 1.2rem; }
+#destination { color: var(--paper); background: var(--accent); font-weight: 650; }
+a span { line-height: 1; font-size: 1.35rem; }
+a:hover, button:hover, summary:hover { text-decoration: underline; text-underline-offset: .2rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+nav, .destination { margin-top: 1.65rem; }
+.url, footer { color: var(--sub); font-size: .8rem; }
+.url { display: block; margin: .5rem 0; font-family: monospace; }
+footer { border-top: 1px solid var(--line); margin-top: 1.6rem; padding-top: 1.1rem; }
