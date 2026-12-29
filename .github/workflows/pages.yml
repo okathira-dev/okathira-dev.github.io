@@ -7,11 +7,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 公開モード（manual は手動リンク、auto はデータがない場合のみ自動転送）
+        description: 公開モード（auto は対象データがない場合のみ自動転送、manual は手動リンク）
         type: choice
-        options: [manual, auto]
+        options: [auto, manual]
         required: true
-        default: manual
+        default: auto
 
 permissions:
   contents: read
@@ -32,7 +32,7 @@ jobs:
       - run: npm test
       - name: Build static files
         env:
-          MODE: ${{ inputs.mode }}
+          MODE: ${{ inputs.mode || 'auto' }}
         run: |
           if [ "$MODE" = auto ]; then
             npm run build:auto

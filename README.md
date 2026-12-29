@@ -25,12 +25,16 @@ npm run build
 
 ## 公開と切り戻し
 
-push と PR は検証のみです。公開する際はリポジトリの Pages の公開元を GitHub Actions に設定し、Actions の **Verify and publish migration pages** を `main` から手動実行します。公開物は `dist/` のみです。
+公開元は GitHub Actions です。push と PR では検証のみ行います。公開するには Actions の **Verify and publish migration pages** を `main` から手動実行します。配信するのは `dist/` のみです。
 
-1. 最初は `manual`（`npm run build`）で案内と取り出しを公開します。旧 URL の末尾スラッシュの有無、`index.html`、既知のツール別リンク、未知のパスを確認します。
-2. 同じブラウザーで設定が残る場合、破損時、保存拒否時、旧 Service Worker が有効な場合を検証します。検証用プロファイルと合成データを使い、実利用者のデータを消さないでください。
-3. 自動転送を有効にする際は `auto`（`npm run build:auto`）を選びます。対象のデータがある場合や読み取りに失敗した場合は元ページに留まります。他の 9 ツールには対象データがなく、対応する固定 URL に移動します。JavaScript 無効時は手動リンクが残ります。
-4. 誤転送やループがあれば `manual` で再公開します。旧サイトと保存領域は維持し、救済操作とリポジトリの転送を再確認します。
+- **通常の公開**では既定の `auto`（`npm run build:auto`）を使います。移行対象の保存データがない場合に自動転送します。データが残っている場合や確認に失敗した場合は旧ページに留まります。エンコーダー検査以外の Sandbox の 9 ツールは、対応する固定 URL に移動します。JavaScript 無効時は手動リンクが残ります。
+- **切り戻し**には `manual`（`npm run build`）を選んで再公開します。自動転送を停止し、手動リンクとデータ取り出し機能を維持します。
+
+公開後は旧 URL の末尾スラッシュの有無、`index.html`、各ツールのリンク、未知のパスを確認します。検証用ブラウザーと合成データを使い、保存データの有無、破損、読み取り拒否、旧 Service Worker が有効な場合を試します。
+
+## 依存関係の更新
+
+Dependabot が Playwright と GitHub Actions を毎日確認し、リリースから 3 日経過した更新の PR を作成します。旧サイトの Service Worker を再現する `coi-serviceworker` はバージョン更新の対象から外しています。Playwright 更新時はローカルでも Chromium を再インストールしてください。
 
 ## 保存形式
 
